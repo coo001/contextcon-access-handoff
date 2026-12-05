@@ -1,0 +1,210 @@
+{
+  "generated_at": "2026-12-05T08:47:57.689+00:00",
+  "decision_count": 12,
+  "model_turns": 29,
+  "token_usage": {
+    "input_tokens": 8062,
+    "output_tokens": 1575,
+    "total_tokens": 9637
+  },
+  "missing": [],
+  "conversation_reads": 28,
+  "run": "handoff-7720ec5ec143",
+  "operations": [
+    {
+      "conversation_id": "52f8f7be1da414ab85c899be5a7e418d",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "ada32bf7296f7a853e7828700e43bda4",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "5fabdbbfb960582c9a2cea47aa2db09d",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 3
+    },
+    {
+      "conversation_id": "cc119547d4f06382506ee4d7950b7902",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "577c9646533eb30a606d262e41a6f1b3",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 3
+    },
+    {
+      "conversation_id": "e64798fde92d9cf5431f6dfa6b269c87",
+      "role": "learning-review",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "082ed63fcf38092440bdb03c4020dbb1",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "079e1620b4223609a6d2ab7fd29ff916",
+      "role": "guest-notice",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "aa8c3f3bf4aeec2979d6089494d89de5",
+      "role": "staff-briefing",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "5133ae75cada2700e194bd3bbfc8fba3",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "c6788144f92818d393c4b06e03c16d10",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "ef365944bd9beaa2be1c87629a76bdf6",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "0dd44eb549d5e32639e54a100bee8cb4",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "4f3ce8ef9cd63613e9ddb1a21f996c0c",
+      "role": "guest-notice",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "70c59335c9df66a31a6e75e66c309361",
+      "role": "staff-briefing",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "0b7d0d38cd01f93f87fb6ba6203207e4",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "49eb8a36fb3c0bdf7a847b6dca154b9d",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 3
+    },
+    {
+      "conversation_id": "92eaa8fbfc139cabb118bda3f57dea9b",
+      "role": "guest-notice",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "451f5e59467fe91cffa5f28d2fff2554",
+      "role": "staff-briefing",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "225c4b1eddbaab0a4c28d9b5947dd4f3",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "2768cc65d688d1db927faec06ca21027",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "a25beddc596220fe2b7ed44b4d0649c1",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 3
+    },
+    {
+      "conversation_id": "41f90b312d94956c42f008239283798f",
+      "role": "guest-notice",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "5eaaacfa866789457702ae5851288d45",
+      "role": "staff-briefing",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "5ef0cb65427ddeeb9b5c9b7c2e33cb1c",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "4ce900e04480aeb01e887a8d4f79a260",
+      "role": "route-review",
+      "required_turn": "decision",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "66c6b514caeb9c5876771e51b8a7fdaf",
+      "role": "guest-notice",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    },
+    {
+      "conversation_id": "61edd9641440b2c01e81058d40196378",
+      "role": "staff-briefing",
+      "required_turn": "document",
+      "status": "read",
+      "messages": 2
+    }
+  ]
+}

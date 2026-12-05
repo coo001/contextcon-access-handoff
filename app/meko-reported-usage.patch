@@ -1,0 +1,107 @@
+--- a/src/meko/internal/rest/conversations.go
++++ b/src/meko/internal/rest/conversations.go
+@@ -1,6 +1,8 @@
+ package rest
+ 
+ import (
++	"math"
++
+ 	"github.com/labstack/echo/v4"
+ 
+ 	"github.com/yugabyte/meko/src/meko/internal/envelope"
+@@ -92,6 +94,9 @@
+ 	PromotedMemoryTexts []string `json:"promoted_memory_texts"`
+ 	LLMCalls            int      `json:"llm_calls"`
+ 	TotalTokens         int      `json:"total_tokens"`
++	InputTokens         int      `json:"input_tokens"`
++	OutputTokens        int      `json:"output_tokens"`
++	UsageSource         string   `json:"usage_source,omitempty"`
+ 	// Calls is Meko's own decision trace for the turn: what it read and what it wrote, shaped as
+ 	// /usage's recent calls.
+ 	Calls []map[string]any `json:"calls"`
+@@ -112,6 +117,7 @@
+ 	out := turn{MessageID: t.ID, ObservationID: t.ID, StartedAt: wire.Time(t.CreatedAt), Input: t.Input,
+ 		Output: t.Output, Reasoning: t.Reasoning, Plan: t.Plan, MemoryIDs: []string{}, MemoryTexts: []string{},
+ 		PromotedMemoryIDs: []string{}, PromotedMemoryTexts: []string{}, Calls: callsOf(t.Calls)}
++	applyReportedUsage(&out, t.Metadata)
+ 	for _, m := range t.Memories {
+ 		if m.Promoted {
+ 			out.PromotedMemoryIDs = append(out.PromotedMemoryIDs, m.ID)
+@@ -123,6 +129,26 @@
+ 	}
+ 	out.MemoriesExtracted = len(out.MemoryIDs)
+ 	return out
++}
++
++// applyReportedUsage exposes one client-reported model call on its own conversation turn.
++func applyReportedUsage(out *turn, metadata map[string]any) {
++	usage, ok := metadata["llm_usage"].(map[string]any)
++	if !ok {
++		return
++	}
++	input, iok := usage["input_tokens"].(float64)
++	output, ook := usage["output_tokens"].(float64)
++	total, tok := usage["total_tokens"].(float64)
++	latency, lok := usage["latency_ms"].(float64)
++	const maxInt32 = 1<<31 - 1
++	if !iok || !ook || !tok || !lok || !(input > 0 && output > 0 && total == input+output &&
++		total <= maxInt32 && latency >= 0 && latency <= maxInt32) ||
++		math.Trunc(input) != input || math.Trunc(output) != output {
++		return
++	}
++	out.InputTokens, out.OutputTokens, out.TotalTokens = int(input), int(output), int(total)
++	out.LatencyMs, out.LLMCalls, out.UsageSource = int(math.Round(latency)), 1, "client_reported"
+ }
+ 
+ // conversation is one conversation with a page of its thread, oldest first.
+--- a/src/meko/web_ui/src/lib/types.ts
++++ b/src/meko/web_ui/src/lib/types.ts
+@@ -242,6 +242,11 @@
+   input: string;
+   output: string;
+   memory_texts: string[];
++  input_tokens?: number;
++  output_tokens?: number;
++  total_tokens?: number;
++  latency_ms?: number;
++  usage_source?: string;
+   // What the agent said about the turn: why it answered so, and the steps it took.
+   reasoning?: string;
+   plan?: string[];
+--- a/src/meko/web_ui/src/components/DecisionTrace.tsx
++++ b/src/meko/web_ui/src/components/DecisionTrace.tsx
+@@ -19,11 +19,12 @@
+   const [call, setCall] = useState<MekoCall>();
+   const calls = turn.calls ?? [];
+   const plan = turn.plan ?? [];
++  const hasUsage = turn.usage_source === "client_reported" && (turn.total_tokens ?? 0) > 0;
+   const reads = calls.filter(isRead);
+   const actions = calls.filter((c) => !isRead(c));
+   // The call log keeps calls for 90 days; turns and their reasoning stay.
+   const pruned = Date.now() - new Date(turn.started_at).getTime() > CALL_RETENTION_DAYS * 86_400_000;
+-  if (calls.length === 0 && !turn.reasoning && plan.length === 0 && !pruned) return null;
++  if (calls.length === 0 && !turn.reasoning && plan.length === 0 && !pruned && !hasUsage) return null;
+ 
+   const found = reads.reduce((n, c) => n + resultCount(c), 0);
+   const saw = new Set<string>(
+@@ -34,6 +35,7 @@
+     reads.length > 0 && `${reads.length} ${reads.length === 1 ? "lookup" : "lookups"} · ${found} found`,
+     actions.length > 0 && `${actions.length} ${actions.length === 1 ? "action" : "actions"}`,
+     (turn.reasoning || plan.length > 0) && "reasoning",
++    hasUsage && `${turn.total_tokens} model tokens`,
+     calls.length > 0 && duration(ms),
+   ]
+     .filter(Boolean)
+@@ -61,6 +63,12 @@
+             {reads.length > 0 && <Calls calls={reads} onOpen={setCall} />}
+             {saw.size > 0 && <SawMap datapackId={datapackId} ids={saw} />}
+           </Phase>
++          {hasUsage && (
++            <p className="text-sm">
++              <strong>Model usage</strong> · {turn.input_tokens} input + {turn.output_tokens} output = {turn.total_tokens} tokens
++              {" · "}{duration(turn.latency_ms ?? 0)} · client reported
++            </p>
++          )}
+           <Phase icon={<Sparkles className="size-3.5" />} title="Reasoning and plan" empty="The agent sent no reasoning or plan.">
+             {(turn.reasoning || plan.length > 0) && (
+               <div className="space-y-2 text-sm">

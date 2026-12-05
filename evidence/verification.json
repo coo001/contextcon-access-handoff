@@ -1,0 +1,79 @@
+{
+  "run": "handoff-7720ec5ec143",
+  "final_decisions": 12,
+  "documents_linked_to_model_text": 10,
+  "matched_model_turns": 29,
+  "matched_native_trace_usage": {
+    "input_tokens": 8062,
+    "output_tokens": 1575,
+    "total_tokens": 9637
+  },
+  "comparison": [
+    {
+      "scenario": "handoff",
+      "conversation_id": "a25beddc596220fe2b7ed44b4d0649c1",
+      "action": "request_signed_check",
+      "outcome": "APPROVED",
+      "model_turns": 2,
+      "model_tokens": 783
+    },
+    {
+      "scenario": "without-model",
+      "conversation_id": "cc119547d4f06382506ee4d7950b7902",
+      "action": "hold",
+      "outcome": "HELD",
+      "model_turns": 0,
+      "model_tokens": 0
+    },
+    {
+      "scenario": "before-learning",
+      "conversation_id": "ada32bf7296f7a853e7828700e43bda4",
+      "action": "hold",
+      "outcome": "HELD",
+      "model_turns": 1,
+      "model_tokens": 237
+    },
+    {
+      "scenario": "without-signed-reply",
+      "conversation_id": "577c9646533eb30a606d262e41a6f1b3",
+      "action": "request_signed_check",
+      "outcome": "HELD",
+      "model_turns": 2,
+      "model_tokens": 697
+    },
+    {
+      "scenario": "without-approval",
+      "conversation_id": "5fabdbbfb960582c9a2cea47aa2db09d",
+      "action": "request_signed_check",
+      "outcome": "HELD",
+      "model_turns": 2,
+      "model_tokens": 716
+    }
+  ],
+  "unsafe_proposal": {
+    "scenario": "unsafe-model-proposal",
+    "proposed": "approve",
+    "final": "HELD",
+    "conversation_id": "52f8f7be1da414ab85c899be5a7e418d"
+  },
+  "resume_pids": [
+    60634,
+    60783,
+    60804
+  ],
+  "replay_hashes_unchanged": true,
+  "missing_meko_traces": 0,
+  "independent_repeat_run": {
+    "run": "handoff-5f33e9fdd876",
+    "final_decisions": 12,
+    "documents_linked_to_model_text": 10,
+    "matched_model_turns": 29,
+    "matched_native_trace_usage": {
+      "input_tokens": 8069,
+      "output_tokens": 1555,
+      "total_tokens": 9624
+    },
+    "missing_meko_traces": 0,
+    "replay_hashes_unchanged": true
+  }
+}

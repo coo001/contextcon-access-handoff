@@ -1,0 +1,22 @@
+{
+  "venue": "Harbor Hall",
+  "d07": {
+    "id": "D-07",
+    "outage": {"id": "F-17", "at": "10:52", "route": "West entrance", "status": "out_of_service", "signed_by": "Facilities duty lead", "text": "The West entrance elevator is out of service. Suspend step-free directions through West."},
+    "previous": {"id": "F-01", "at": "08:10", "route": "West entrance", "status": "pass", "signed_by": "Facilities duty lead"},
+    "inspection": {"id": "F-18", "at": "10:55", "route": "East entrance", "status": "pass", "signed_by": "Facilities duty lead", "text": "Walked the step-free route from the east plaza to the main lobby. The route is clear and the doors are staffed.", "directions": "Enter from the east plaza and follow the step-free corridor to the main lobby."},
+    "approval": {"id": "A-07", "at": "10:58", "route": "East entrance", "inspection_id": "F-18", "by": "Venue lead"}
+  },
+  "prior_holds": [
+    {"id": "D-02", "at": "08:55", "route": "Side entrance", "status": "HELD", "reason": "missing_signed_inspection"},
+    {"id": "D-04", "at": "09:40", "route": "South ramp", "status": "HELD", "reason": "missing_signed_inspection"},
+    {"id": "D-09", "at": "11:30", "route": "West entrance", "status": "HELD", "reason": "missing_signed_inspection"}
+  ],
+  "lesson_approval": {"id": "A-L3", "at": "11:45", "by": "Venue lead", "scope": "missing_signed_inspection", "owner": "Facilities duty lead"},
+  "d10": {
+    "report": {"id": "F-20", "at": "12:05", "route": "East bypass", "status": "pass", "signed_by": null, "text": "The East bypass appears clear. Signed inspection has not arrived."},
+    "reply": {"id": "F-21", "at": "12:14", "request_id": "Q-D10", "route": "East bypass", "status": "pass", "signed_by": "Facilities duty lead", "text": "Walked and cleared the East bypass. Doors open, surfaces clear, step-free path unobstructed."},
+    "approval": {"id": "A-10", "at": "12:16", "route": "East bypass", "inspection_id": "F-21", "by": "Venue lead"},
+    "compare_at": "12:16"
+  }
+}

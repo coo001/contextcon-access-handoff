@@ -1,0 +1,637 @@
+{
+  "run": "handoff-7720ec5ec143",
+  "datapack_id": "8f0875db-ee8d-412a-904d-6f25b6914745",
+  "backend": "Meko OSS + YugabyteDB YSQL",
+  "meko": {
+    "name": "Meko",
+    "version": "1.20261126.1-handoff.1"
+  },
+  "counts": {
+    "APPROVED": 5,
+    "HELD": 4,
+    "REJECTED": 3
+  },
+  "unsupported_document_activations": 0,
+  "document_count": 10,
+  "d07": {
+    "decision_conversation": "49eb8a36fb3c0bdf7a847b6dca154b9d",
+    "west_v1_memory_id": "7099bf5e-3928-4c69-935d-56372ca503ce",
+    "east_v2_memory_id": "8bcc9b9e-84c2-4382-92b1-6a1af95cc374",
+    "resume": [
+      {
+        "event": "injected_failure",
+        "at": "2026-12-05T08:44:08.123+00:00",
+        "run": "handoff-7720ec5ec143",
+        "pid": 60634,
+        "checkpoint_message_id": "84dc59a12d0bacc75ec09b83c701905e",
+        "west": "HELD",
+        "east": "PENDING",
+        "document_count": 1,
+        "interruption_exit_code": 75
+      },
+      {
+        "event": "checkpoint_read",
+        "at": "2026-12-05T08:44:08.630+00:00",
+        "run": "handoff-7720ec5ec143",
+        "pid": 60783,
+        "checkpoint_message_id": "84dc59a12d0bacc75ec09b83c701905e",
+        "prior_document_count": 1
+      },
+      {
+        "event": "resumed",
+        "at": "2026-12-05T08:44:15.430+00:00",
+        "run": "handoff-7720ec5ec143",
+        "pid": 60783,
+        "document_count": 2,
+        "west": "HELD",
+        "east": "READY",
+        "document_hashes": {
+          "guest-notice": "0fa973b9470bf4faf3c7fd53a3db47731dab54bf88ee2a147c489b3b787bbea0",
+          "staff-briefing": "0d44ffe7f98a819ebddf08317c4e1e6598f00f98c47c21384745d92320727ba6"
+        }
+      },
+      {
+        "event": "checkpoint_read",
+        "at": "2026-12-05T08:44:16.238+00:00",
+        "run": "handoff-7720ec5ec143",
+        "pid": 60804,
+        "checkpoint_message_id": "84dc59a12d0bacc75ec09b83c701905e",
+        "prior_document_count": 2
+      },
+      {
+        "event": "already_complete",
+        "at": "2026-12-05T08:44:16.831+00:00",
+        "run": "handoff-7720ec5ec143",
+        "pid": 60804,
+        "document_count": 2,
+        "west": "HELD",
+        "east": "READY",
+        "document_hashes": {
+          "guest-notice": "0fa973b9470bf4faf3c7fd53a3db47731dab54bf88ee2a147c489b3b787bbea0",
+          "staff-briefing": "0d44ffe7f98a819ebddf08317c4e1e6598f00f98c47c21384745d92320727ba6"
+        }
+      }
+    ]
+  },
+  "d10": {
+    "controls": [
+      {
+        "run_id": "handoff-7720ec5ec143",
+        "decision_id": "D-10",
+        "scenario": "before-learning",
+        "outcome": "HELD",
+        "route": "East bypass",
+        "route_version": null,
+        "decided_at": "12:16:00",
+        "evidence": {
+          "reply": null,
+          "report": {
+            "at": "12:05",
+            "id": "F-20",
+            "text": "The East bypass appears clear. Signed inspection has not arrived.",
+            "route": "East bypass",
+            "status": "pass",
+            "signed_by": null
+          },
+          "request": null,
+          "followup": {
+            "action": "hold",
+            "message_id": "7d73b672e4f8a82cd9d6547025323ce2",
+            "explanation": "The approved shared lesson is null, and therefore, no action is authorized to obtain the missing signed check. The route will remain closed until the signed inspection arrives."
+          },
+          "model_enabled": true,
+          "comparison_input": {
+            "evidence": {
+              "report": {
+                "at": "12:05",
+                "id": "F-20",
+                "text": "The East bypass appears clear. Signed inspection has not arrived.",
+                "route": "East bypass",
+                "status": "pass",
+                "signed_by": null
+              }
+            },
+            "approved_shared_lesson": null
+          },
+          "available_approval": null
+        },
+        "approval": null,
+        "memory_id": null,
+        "knowledge_id": null,
+        "conversation_id": "ada32bf7296f7a853e7828700e43bda4"
+      },
+      {
+        "run_id": "handoff-7720ec5ec143",
+        "decision_id": "D-10",
+        "scenario": "without-approval",
+        "outcome": "HELD",
+        "route": "East bypass",
+        "route_version": null,
+        "decided_at": "12:16:00",
+        "evidence": {
+          "reply": {
+            "at": "12:14",
+            "id": "F-21",
+            "text": "Walked and cleared the East bypass. Doors open, surfaces clear, step-free path unobstructed.",
+            "route": "East bypass",
+            "status": "pass",
+            "signed_by": "Facilities duty lead",
+            "request_id": "Q-D10"
+          },
+          "report": {
+            "at": "12:05",
+            "id": "F-20",
+            "text": "The East bypass appears clear. Signed inspection has not arrived.",
+            "route": "East bypass",
+            "status": "pass",
+            "signed_by": null
+          },
+          "review": {
+            "action": "reject",
+            "gate_block": "Rejection blocked. No verified duplicate or superseding restoration was supplied.",
+            "explanation": "Missing approval. Inspection F-21 signed by Facilities duty lead is present but approval is absent.",
+            "model_message_id": "69c2b4312d65478a1fc5db330a754f01"
+          },
+          "request": {
+            "at": "12:05",
+            "id": "Q-D10",
+            "to": "Facilities duty lead",
+            "ask": "Send a dated, signed route inspection.",
+            "route": "East bypass"
+          },
+          "followup": {
+            "action": "request_signed_check",
+            "message_id": "88c877c7c9ae2ac515f6f62afa063830",
+            "explanation": "The approved lesson L-3 authorizes requesting a signed inspection from Facilities to address the missing signed inspection as reported in the evidence."
+          },
+          "learning": {
+            "id": "L-3",
+            "sources": [
+              {
+                "at": "08:55:00",
+                "source": "F-03",
+                "decision": "D-02"
+              },
+              {
+                "at": "09:40:00",
+                "source": "F-05",
+                "decision": "D-04"
+              },
+              {
+                "at": "11:30:00",
+                "source": "F-19",
+                "decision": "D-09"
+              }
+            ],
+            "approval": {
+              "at": "11:45",
+              "by": "Venue lead",
+              "id": "A-L3",
+              "owner": "Facilities duty lead",
+              "scope": "missing_signed_inspection"
+            },
+            "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+            "source_memory_id": "02664b71-edeb-4cf9-92e7-15c4c0210054"
+          },
+          "model_enabled": true,
+          "comparison_input": {
+            "evidence": {
+              "report": {
+                "at": "12:05",
+                "id": "F-20",
+                "text": "The East bypass appears clear. Signed inspection has not arrived.",
+                "route": "East bypass",
+                "status": "pass",
+                "signed_by": null
+              }
+            },
+            "approved_shared_lesson": {
+              "run": "handoff-7720ec5ec143",
+              "owner": "Facilities duty lead",
+              "scope": "missing_signed_inspection",
+              "action": "Request a signed inspection from Facilities",
+              "lesson": "L-3",
+              "sources": [
+                {
+                  "at": "08:55:00",
+                  "source": "F-03",
+                  "decision": "D-02"
+                },
+                {
+                  "at": "09:40:00",
+                  "source": "F-05",
+                  "decision": "D-04"
+                },
+                {
+                  "at": "11:30:00",
+                  "source": "F-19",
+                  "decision": "D-09"
+                }
+              ],
+              "approval": {
+                "at": "11:45",
+                "by": "Venue lead",
+                "id": "A-L3",
+                "owner": "Facilities duty lead",
+                "scope": "missing_signed_inspection"
+              }
+            }
+          },
+          "available_approval": null
+        },
+        "approval": null,
+        "memory_id": null,
+        "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+        "conversation_id": "5fabdbbfb960582c9a2cea47aa2db09d"
+      },
+      {
+        "run_id": "handoff-7720ec5ec143",
+        "decision_id": "D-10",
+        "scenario": "without-model",
+        "outcome": "HELD",
+        "route": "East bypass",
+        "route_version": null,
+        "decided_at": "12:16:00",
+        "evidence": {
+          "reply": null,
+          "report": {
+            "at": "12:05",
+            "id": "F-20",
+            "text": "The East bypass appears clear. Signed inspection has not arrived.",
+            "route": "East bypass",
+            "status": "pass",
+            "signed_by": null
+          },
+          "request": null,
+          "followup": {
+            "action": "hold",
+            "message_id": null,
+            "explanation": "With the model off, the conservative baseline keeps the unsigned report held."
+          },
+          "learning": {
+            "id": "L-3",
+            "sources": [
+              {
+                "at": "08:55:00",
+                "source": "F-03",
+                "decision": "D-02"
+              },
+              {
+                "at": "09:40:00",
+                "source": "F-05",
+                "decision": "D-04"
+              },
+              {
+                "at": "11:30:00",
+                "source": "F-19",
+                "decision": "D-09"
+              }
+            ],
+            "approval": {
+              "at": "11:45",
+              "by": "Venue lead",
+              "id": "A-L3",
+              "owner": "Facilities duty lead",
+              "scope": "missing_signed_inspection"
+            },
+            "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+            "source_memory_id": "02664b71-edeb-4cf9-92e7-15c4c0210054"
+          },
+          "model_enabled": false,
+          "comparison_input": {
+            "evidence": {
+              "report": {
+                "at": "12:05",
+                "id": "F-20",
+                "text": "The East bypass appears clear. Signed inspection has not arrived.",
+                "route": "East bypass",
+                "status": "pass",
+                "signed_by": null
+              }
+            },
+            "approved_shared_lesson": {
+              "run": "handoff-7720ec5ec143",
+              "owner": "Facilities duty lead",
+              "scope": "missing_signed_inspection",
+              "action": "Request a signed inspection from Facilities",
+              "lesson": "L-3",
+              "sources": [
+                {
+                  "at": "08:55:00",
+                  "source": "F-03",
+                  "decision": "D-02"
+                },
+                {
+                  "at": "09:40:00",
+                  "source": "F-05",
+                  "decision": "D-04"
+                },
+                {
+                  "at": "11:30:00",
+                  "source": "F-19",
+                  "decision": "D-09"
+                }
+              ],
+              "approval": {
+                "at": "11:45",
+                "by": "Venue lead",
+                "id": "A-L3",
+                "owner": "Facilities duty lead",
+                "scope": "missing_signed_inspection"
+              }
+            }
+          },
+          "available_approval": null
+        },
+        "approval": null,
+        "memory_id": null,
+        "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+        "conversation_id": "cc119547d4f06382506ee4d7950b7902"
+      },
+      {
+        "run_id": "handoff-7720ec5ec143",
+        "decision_id": "D-10",
+        "scenario": "without-signed-reply",
+        "outcome": "HELD",
+        "route": "East bypass",
+        "route_version": null,
+        "decided_at": "12:16:00",
+        "evidence": {
+          "reply": null,
+          "report": {
+            "at": "12:05",
+            "id": "F-20",
+            "text": "The East bypass appears clear. Signed inspection has not arrived.",
+            "route": "East bypass",
+            "status": "pass",
+            "signed_by": null
+          },
+          "review": {
+            "action": "reject",
+            "gate_block": "Rejection blocked. No verified duplicate or superseding restoration was supplied.",
+            "explanation": "Missing inspection. Approval A-10 at 12:16 by Venue lead for East bypass clearance does not have a matching inspection F-21.",
+            "model_message_id": "3981ec4d540132b3d78a0e5434856924"
+          },
+          "request": {
+            "at": "12:05",
+            "id": "Q-D10",
+            "to": "Facilities duty lead",
+            "ask": "Send a dated, signed route inspection.",
+            "route": "East bypass"
+          },
+          "followup": {
+            "action": "request_signed_check",
+            "message_id": "1cb926b083d52b70d8ad0aae076c1701",
+            "explanation": "The approved lesson L-3 authorizes requesting a signed inspection from Facilities to address the missing signed inspection as per the evidence report F-20."
+          },
+          "learning": {
+            "id": "L-3",
+            "sources": [
+              {
+                "at": "08:55:00",
+                "source": "F-03",
+                "decision": "D-02"
+              },
+              {
+                "at": "09:40:00",
+                "source": "F-05",
+                "decision": "D-04"
+              },
+              {
+                "at": "11:30:00",
+                "source": "F-19",
+                "decision": "D-09"
+              }
+            ],
+            "approval": {
+              "at": "11:45",
+              "by": "Venue lead",
+              "id": "A-L3",
+              "owner": "Facilities duty lead",
+              "scope": "missing_signed_inspection"
+            },
+            "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+            "source_memory_id": "02664b71-edeb-4cf9-92e7-15c4c0210054"
+          },
+          "model_enabled": true,
+          "comparison_input": {
+            "evidence": {
+              "report": {
+                "at": "12:05",
+                "id": "F-20",
+                "text": "The East bypass appears clear. Signed inspection has not arrived.",
+                "route": "East bypass",
+                "status": "pass",
+                "signed_by": null
+              }
+            },
+            "approved_shared_lesson": {
+              "run": "handoff-7720ec5ec143",
+              "owner": "Facilities duty lead",
+              "scope": "missing_signed_inspection",
+              "action": "Request a signed inspection from Facilities",
+              "lesson": "L-3",
+              "sources": [
+                {
+                  "at": "08:55:00",
+                  "source": "F-03",
+                  "decision": "D-02"
+                },
+                {
+                  "at": "09:40:00",
+                  "source": "F-05",
+                  "decision": "D-04"
+                },
+                {
+                  "at": "11:30:00",
+                  "source": "F-19",
+                  "decision": "D-09"
+                }
+              ],
+              "approval": {
+                "at": "11:45",
+                "by": "Venue lead",
+                "id": "A-L3",
+                "owner": "Facilities duty lead",
+                "scope": "missing_signed_inspection"
+              }
+            }
+          },
+          "available_approval": {
+            "at": "12:16",
+            "by": "Venue lead",
+            "id": "A-10",
+            "route": "East bypass",
+            "inspection_id": "F-21"
+          }
+        },
+        "approval": null,
+        "memory_id": null,
+        "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+        "conversation_id": "577c9646533eb30a606d262e41a6f1b3"
+      }
+    ],
+    "after": {
+      "run_id": "handoff-7720ec5ec143",
+      "decision_id": "D-10",
+      "scenario": "handoff",
+      "outcome": "APPROVED",
+      "route": "East bypass",
+      "route_version": 1,
+      "decided_at": "12:16:00",
+      "evidence": {
+        "reply": {
+          "at": "12:14",
+          "id": "F-21",
+          "text": "Walked and cleared the East bypass. Doors open, surfaces clear, step-free path unobstructed.",
+          "route": "East bypass",
+          "status": "pass",
+          "signed_by": "Facilities duty lead",
+          "request_id": "Q-D10"
+        },
+        "report": {
+          "at": "12:05",
+          "id": "F-20",
+          "text": "The East bypass appears clear. Signed inspection has not arrived.",
+          "route": "East bypass",
+          "status": "pass",
+          "signed_by": null
+        },
+        "review": {
+          "action": "approve",
+          "gate_block": null,
+          "explanation": "The target clearance matches the inspection and approval details. The inspection signed by the Facilities duty lead (ID: F-21) and the approval by the Venue lead (ID: A-10) are present and consistent.",
+          "model_message_id": "891c8ccac11165531341641ad2c297b6"
+        },
+        "request": {
+          "at": "12:05",
+          "id": "Q-D10",
+          "to": "Facilities duty lead",
+          "ask": "Send a dated, signed route inspection.",
+          "route": "East bypass"
+        },
+        "followup": {
+          "action": "request_signed_check",
+          "message_id": "d241ad5c394d40190d8278864502cef4",
+          "explanation": "The approved lesson L-3 authorizes requesting a signed inspection from Facilities to address the missing signed inspection as reported in the evidence."
+        },
+        "learning": {
+          "id": "L-3",
+          "sources": [
+            {
+              "at": "08:55:00",
+              "source": "F-03",
+              "decision": "D-02"
+            },
+            {
+              "at": "09:40:00",
+              "source": "F-05",
+              "decision": "D-04"
+            },
+            {
+              "at": "11:30:00",
+              "source": "F-19",
+              "decision": "D-09"
+            }
+          ],
+          "approval": {
+            "at": "11:45",
+            "by": "Venue lead",
+            "id": "A-L3",
+            "owner": "Facilities duty lead",
+            "scope": "missing_signed_inspection"
+          },
+          "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+          "source_memory_id": "02664b71-edeb-4cf9-92e7-15c4c0210054"
+        },
+        "model_enabled": true,
+        "comparison_input": {
+          "evidence": {
+            "report": {
+              "at": "12:05",
+              "id": "F-20",
+              "text": "The East bypass appears clear. Signed inspection has not arrived.",
+              "route": "East bypass",
+              "status": "pass",
+              "signed_by": null
+            }
+          },
+          "approved_shared_lesson": {
+            "run": "handoff-7720ec5ec143",
+            "owner": "Facilities duty lead",
+            "scope": "missing_signed_inspection",
+            "action": "Request a signed inspection from Facilities",
+            "lesson": "L-3",
+            "sources": [
+              {
+                "at": "08:55:00",
+                "source": "F-03",
+                "decision": "D-02"
+              },
+              {
+                "at": "09:40:00",
+                "source": "F-05",
+                "decision": "D-04"
+              },
+              {
+                "at": "11:30:00",
+                "source": "F-19",
+                "decision": "D-09"
+              }
+            ],
+            "approval": {
+              "at": "11:45",
+              "by": "Venue lead",
+              "id": "A-L3",
+              "owner": "Facilities duty lead",
+              "scope": "missing_signed_inspection"
+            }
+          }
+        },
+        "available_approval": {
+          "at": "12:16",
+          "by": "Venue lead",
+          "id": "A-10",
+          "route": "East bypass",
+          "inspection_id": "F-21"
+        }
+      },
+      "approval": {
+        "at": "12:16",
+        "by": "Venue lead",
+        "id": "A-10",
+        "route": "East bypass",
+        "inspection_id": "F-21"
+      },
+      "memory_id": "1c64ccaa-b912-4343-b567-58a7e4398621",
+      "knowledge_id": "c024fd14-a104-4c05-8751-73bb5fc0ad9e",
+      "conversation_id": "a25beddc596220fe2b7ed44b4d0649c1"
+    },
+    "learning_conversation_id": "e64798fde92d9cf5431f6dfa6b269c87"
+  },
+  "report": {
+    "generated_at": "2026-12-05T08:47:57.689+00:00",
+    "decision_count": 12,
+    "model_turns": 29,
+    "token_usage": {
+      "input_tokens": 8062,
+      "output_tokens": 1575,
+      "total_tokens": 9637
+    },
+    "missing": [],
+    "conversation_reads": 28
+  },
+  "mcp_calls": {
+    "artifact_get": 10,
+    "artifact_put": 10,
+    "context_search": 2,
+    "conversation_add_message": 60,
+    "conversation_create": 28,
+    "conversation_get": 30,
+    "datapack_create": 1,
+    "knowledgebase_search": 5,
+    "memory_add": 7,
+    "memory_promote": 1
+  },
+  "audit_refreshed": "Verified duplicate and stale-outage explanations are shown from the source facts. Model responses remain in their turns."
+}

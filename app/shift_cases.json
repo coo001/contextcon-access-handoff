@@ -1,0 +1,26 @@
+{
+  "D-01": {"at": "08:12", "version": 1,
+    "inspection": {"id": "F-01", "at": "08:10", "route": "West entrance", "status": "pass", "signed_by": "Facilities duty lead", "text": "Walked the West entrance. The elevator is running and the step-free route is clear."},
+    "approval": {"id": "A-01", "at": "08:12", "route": "West entrance", "inspection_id": "F-01", "by": "Venue lead"}},
+  "D-02": {"at": "08:55",
+    "report": {"id": "F-03", "at": "08:55", "route": "Side entrance", "status": "pass", "signed_by": null, "text": "The side entrance appears usable. No signed facilities inspection was provided."}},
+  "D-03": {"at": "09:15", "duplicate_of": "D-01"},
+  "D-04": {"at": "09:40",
+    "report": {"id": "F-05", "at": "09:40", "route": "South ramp", "status": "pass", "signed_by": null, "text": "The south ramp appears usable. No signed facilities inspection was provided."}},
+  "D-05": {"at": "10:10", "version": 1,
+    "inspection": {"id": "F-12", "at": "10:06", "route": "North queue bypass", "status": "pass", "signed_by": "Facilities duty lead", "text": "The north queue bypass is clear and the gate is staffed."},
+    "approval": {"id": "A-05", "at": "10:10", "route": "North queue bypass", "inspection_id": "F-12", "by": "Venue lead"}},
+  "D-06": {"at": "10:35",
+    "conflicting_reports": [
+      {"id": "F-14", "at": "10:31", "route": "Loading bay door", "status": "pass", "signed_by": "Facilities duty lead", "text": "The loading bay door is open."},
+      {"id": "F-15", "at": "10:33", "route": "Loading bay door", "status": "blocked", "signed_by": "Facilities duty lead", "text": "The loading bay door is blocked and cannot be used."}]},
+  "D-08": {"at": "11:09", "duplicate_of": "D-07"},
+  "D-09": {"at": "11:30",
+    "report": {"id": "F-19", "at": "11:30", "route": "West entrance", "status": "pass", "signed_by": null, "text": "The West elevator may have restarted. We have no signed inspection."}},
+  "D-11": {"at": "13:10", "supersedes_reference": "D-07",
+    "report": {"id": "F-16", "at": "10:50", "route": "West entrance", "status": "out_of_service", "signed_by": "Facilities duty lead", "text": "The West elevator has stopped. This notice was queued before F-17."},
+    "restoration": {"id": "F-22", "at": "12:58", "route": "West entrance", "status": "restored", "signed_by": "Facilities duty lead", "text": "Facilities repaired and retested the West elevator. A separate route sign-off is pending."}},
+  "D-12": {"at": "15:20", "version": 3,
+    "inspection": {"id": "F-24", "at": "15:16", "route": "West entrance", "status": "pass", "signed_by": "Facilities duty lead", "text": "The reopened West elevator and the whole step-free route passed the final check."},
+    "approval": {"id": "A-12", "at": "15:20", "route": "West entrance", "inspection_id": "F-24", "by": "Venue lead"}}
+}
